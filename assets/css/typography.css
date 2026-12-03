@@ -9,7 +9,7 @@
 }
 
 /* Flow */
-.prose :where(p, ul, ol, pre, table) {
+.prose :where(p, ul, ol, pre, .table-scroll) {
   margin-block: 1.25em;
 }
 .prose :where(blockquote) {
@@ -116,6 +116,7 @@
   border-radius: 0.375rem;
   padding: 0.85em 1.15em;
   overflow-x: auto;
+  scrollbar-color: var(--flexoki-700) transparent; /* visible on the dark code background */
 }
 
 /* Media */
@@ -130,9 +131,16 @@
   font-size: 0.875em;
   color: var(--tx-2);
   margin-top: 0.85em;
+  text-align: center;
+}
+.prose :where(figcaption > p) {
+  margin: 0;
 }
 
-/* Tables */
+/* Tables: the wrapper (render-table.html) scrolls sideways on narrow screens */
+.prose :where(.table-scroll) {
+  overflow-x: auto;
+}
 .prose :where(table) {
   width: 100%;
   font-size: 0.875em;
@@ -141,6 +149,7 @@
 }
 .prose :where(th) {
   text-align: start;
+  white-space: nowrap; /* headers set the minimum column width, so cells don't get squeezed */
   font-weight: 500;
 }
 .prose :where(th, td) {
