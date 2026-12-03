@@ -1,0 +1,10 @@
+[tools]
+hugo = "0.171.0"
+
+[tasks.dev]
+description = "Run the local server, including drafts and future-dated posts"
+run = "hugo server --buildDrafts --buildFuture"
+
+[tasks.build]
+description = "Build the production site into public/"
+run = "hugo --gc --minify"
