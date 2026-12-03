@@ -1,0 +1,16 @@
+baseURL = 'https://odhyp.com/'
+locale = 'en-us'
+title = 'Odhy Pradhana'
+timeZone = 'Asia/Jakarta'
+ignoreFiles = ['_templates', 'private']
+enableRobotsTXT = true
+
+[taxonomies]
+tag = 'tags'
+
+# Only use lastmod when set explicitly, never fall back to date or git
+[frontmatter]
+lastmod = ['lastmod']
+
+[services.rss]
+limit = 20
