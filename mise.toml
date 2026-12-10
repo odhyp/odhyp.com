@@ -1,4 +1,5 @@
 [tools]
+"github:gohugoio/gotmplfmt" = "0.5.0"
 hugo = "0.171.0"
 
 [tasks.dev]
@@ -7,4 +8,12 @@ run = "hugo server --buildDrafts --buildFuture"
 
 [tasks.build]
 description = "Build the production site into public/"
-run = "hugo --gc --minify"
+run = "hugo --gc --minify --cleanDestinationDir"
+
+[tasks.format]
+description = "Format Go templates in layouts/"
+run = "gotmplfmt -w layouts"
+
+[tasks.check]
+description = "Show formatting diffs for templates"
+run = "gotmplfmt -d layouts"
