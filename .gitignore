@@ -2,3 +2,6 @@ public/
 resources/_gen/
 .hugo_build.lock
 content/
+
+# Ignore junction dir
+orion/
