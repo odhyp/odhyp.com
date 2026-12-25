@@ -1,0 +1,147 @@
+/* Page skeleton: header, main, footer */
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+body > * {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+body > main {
+  flex-grow: 1;
+}
+
+/* Head space above the header, mirrored below the footer */
+header {
+  padding: 1.5rem 1rem 0;
+}
+footer {
+  padding: 0 1rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  header {
+    padding-top: 6rem;
+  }
+  footer {
+    padding-bottom: 6rem;
+  }
+}
+
+.site-name {
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.site-name:hover {
+  text-decoration: underline dotted var(--tx-2);
+  text-decoration-thickness: 1.5px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.95em;
+  color: var(--tx-2);
+}
+
+/* Header nav and footer links */
+header ul,
+footer ul {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+header ul {
+  margin-top: 1rem;
+}
+header li,
+footer li {
+  margin: 0; /* the flex gap spaces these */
+}
+header li a,
+footer li a {
+  color: var(--tx-2);
+  font-size: 0.9em;
+  text-decoration: none;
+}
+header li > a:hover,
+footer li > a:hover {
+  color: var(--tx);
+}
+
+header [aria-current="page"] {
+  color: var(--tx);
+  text-decoration: underline dotted var(--tx-2);
+  text-decoration-thickness: 1.5px;
+}
+
+footer {
+  color: var(--tx-2);
+}
+
+footer span {
+  font-size: 0.9em;
+  display: block;
+  margin-top: 4rem;
+}
+
+/*
+  Bleed: block images and figures reach past the text column.
+  body is the container, so 100cqi is the page width without the scrollbar.
+  The bleed is --bleed per side, or whatever room is left on narrow screens
+  (edge to edge on a phone), so it never causes sideways scrolling.
+*/
+body {
+  container-type: inline-size;
+}
+
+:where(main, article) > :where(figure, img) {
+  /* 100% is the text column width here, since figure and img are direct children of main or article */
+  --bleed-actual: min(var(--bleed), (100cqi - 100%) / 2);
+  margin-inline: calc(-1 * var(--bleed-actual));
+}
+/* A figure is a block and widens from the negative margins; a bare img needs its width set */
+:where(main, article) > :where(img) {
+  width: calc(100% + 2 * var(--bleed-actual));
+  max-width: none;
+}
+:where(main, article) > figure > :where(img) {
+  width: 100%;
+}
+
+/* Trim the outer margins of the first and last block in the content column */
+:where(main, article) > :first-child {
+  margin-top: 0;
+}
+:where(main, article) > :last-child {
+  margin-bottom: 0;
+}
+
+/* Stream: the date above each post (a link on the list, plain on the post page) */
+.post-date {
+  color: var(--tx-2);
+  font-size: 0.9em;
+  text-decoration: none;
+}
+a.post-date:hover {
+  color: var(--cy);
+}
+.post-date time {
+  color: inherit;
+}
+.post-date + * {
+  margin-top: 0.25em;
+}
+article + article {
+  margin-top: 3em;
+}

@@ -1,0 +1,72 @@
+/* Flexoki by Steph Ango: https://stephango.com/flexoki */
+
+:root {
+  color-scheme: light dark;
+
+  /* Base */
+  --flexoki-paper: #fffcf0;
+  --flexoki-50: #f2f0e5;
+  --flexoki-100: #e6e4d9;
+  --flexoki-150: #dad8ce;
+  --flexoki-200: #cecdc3;
+  --flexoki-300: #b7b5ac;
+  --flexoki-400: #9f9d96;
+  --flexoki-500: #878580;
+  --flexoki-600: #6f6e69;
+  --flexoki-700: #575653;
+  --flexoki-800: #403e3c;
+  --flexoki-850: #343331;
+  --flexoki-900: #282726;
+  --flexoki-950: #1c1b1a;
+  --flexoki-black: #100f0f;
+
+  /* Accents: 600 for light, 400 for dark */
+  --flexoki-red-400: #d14d41;
+  --flexoki-red-600: #af3029;
+  --flexoki-orange-400: #da702c;
+  --flexoki-orange-600: #bc5215;
+  --flexoki-yellow-400: #d0a215;
+  --flexoki-yellow-600: #ad8301;
+  --flexoki-green-400: #879a39;
+  --flexoki-green-600: #66800b;
+  --flexoki-cyan-400: #3aa99f;
+  --flexoki-cyan-600: #24837b;
+  --flexoki-blue-400: #4385be;
+  --flexoki-blue-600: #205ea6;
+  --flexoki-purple-400: #8b7ec8;
+  --flexoki-purple-600: #5e409d;
+  --flexoki-magenta-400: #ce5d97;
+  --flexoki-magenta-600: #a02f6f;
+
+  /* Semantic (light, dark) */
+  --bg: light-dark(var(--flexoki-paper), var(--flexoki-black));
+  --bg-2: light-dark(var(--flexoki-50), var(--flexoki-950));
+  --ui: light-dark(var(--flexoki-100), var(--flexoki-900));
+  --ui-2: light-dark(var(--flexoki-150), var(--flexoki-850));
+  --ui-3: light-dark(var(--flexoki-200), var(--flexoki-800));
+  --tx-3: light-dark(var(--flexoki-300), var(--flexoki-700));
+  --tx-2: light-dark(var(--flexoki-600), var(--flexoki-500));
+  --tx: light-dark(var(--flexoki-black), var(--flexoki-200));
+
+  --re: light-dark(var(--flexoki-red-600), var(--flexoki-red-400));
+  --or: light-dark(var(--flexoki-orange-600), var(--flexoki-orange-400));
+  --ye: light-dark(var(--flexoki-yellow-600), var(--flexoki-yellow-400));
+  --gr: light-dark(var(--flexoki-green-600), var(--flexoki-green-400));
+  --cy: light-dark(var(--flexoki-cyan-600), var(--flexoki-cyan-400));
+  --bl: light-dark(var(--flexoki-blue-600), var(--flexoki-blue-400));
+  --pu: light-dark(var(--flexoki-purple-600), var(--flexoki-purple-400));
+  --ma: light-dark(var(--flexoki-magenta-600), var(--flexoki-magenta-400));
+
+  /* Type and spacing */
+  --font-body:
+    "IBM Plex Serif", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --measure: 640px;
+  --bleed: 4rem; /* how far images reach past the text column, each side */
+
+  /* Code blocks: Monokai on a dark Flexoki base */
+  --code-bg: var(--flexoki-950);
+  --code-tx: var(--flexoki-200);
+}
