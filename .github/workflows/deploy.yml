@@ -1,0 +1,37 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [content-updated]
+  workflow_dispatch:
+
+# Cancel an older deploy when a newer push arrives
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: odhyp/odhyp.com-content
+          path: content
+
+      - uses: jdx/mise-action@v2
+
+      # Fail the deploy if any template is not formatted
+      - run: diff <(gotmplfmt -d layouts) <(printf '')
+
+      - run: mise run build
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --assets public --name odhyp-com --compatibility-date 2026-12-01
