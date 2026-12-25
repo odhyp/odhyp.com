@@ -12,25 +12,32 @@ concurrency:
   group: deploy
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      # The Obsidian vault; hugo.toml mounts orion/site as content. Only site/ is published
+      - uses: actions/checkout@v7
         with:
-          repository: odhyp/odhyp.com-content
-          path: content
+          repository: odhyp/orion
+          token: ${{ secrets.ORION_TOKEN }}
+          path: orion
+          sparse-checkout: /site/
+          sparse-checkout-cone-mode: false
 
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
 
       # Fail the deploy if any template is not formatted
-      - run: diff <(gotmplfmt -d layouts) <(printf '')
+      - run: mise run check
 
       - run: mise run build
 
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -15,5 +15,6 @@ description = "Format Go templates in layouts/"
 run = "gotmplfmt -w layouts"
 
 [tasks.check]
-description = "Show formatting diffs for templates"
-run = "gotmplfmt -d layouts"
+description = "Show formatting diffs for templates; fail if there are any"
+shell = "bash -c"
+run = 'out=$(gotmplfmt -d layouts); [ -z "$out" ] || { printf "%s\n" "$out"; exit 1; }'
