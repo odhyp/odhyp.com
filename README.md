@@ -9,7 +9,7 @@ a minimal, personal website.
 <br>
 
 <details>
-<summary>Note to self</summary>
+<summary><samp>note to self</samp></summary>
 
 ## Local dev on a new machine
 
