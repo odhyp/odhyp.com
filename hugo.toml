@@ -2,8 +2,34 @@ baseURL = 'https://odhyp.com/'
 locale = 'en-us'
 title = 'Odhy Pradhana'
 timeZone = 'Asia/Jakarta'
-ignoreFiles = ['_templates', 'private']
 enableRobotsTXT = true
+
+# Index tagline
+[params]
+tagline = 'Lorem ipsum dolor sit amet.'
+
+# Header nav. pageRef lets the template mark the current item
+[menus]
+  [[menus.main]]
+    name = 'Writings'
+    pageRef = '/writings'
+    url = '/writings/'
+    weight = 10
+  [[menus.main]]
+    name = 'Stream'
+    pageRef = '/stream'
+    url = '/stream/'
+    weight = 20
+  [[menus.main]]
+    name = 'Now'
+    pageRef = '/now'
+    url = '/now/'
+    weight = 30
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    url = '/about/'
+    weight = 40
 
 [taxonomies]
 tag = 'tags'
@@ -14,3 +40,17 @@ lastmod = ['lastmod']
 
 [services.rss]
 limit = 20
+
+# Syntax highlighting via CSS classes (color in assets/css/syntax.css)
+[markup.highlight]
+noClasses = false
+
+# A Markdown image on its own line renders as a bare <img>, not <p><img></p>
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+# Content from Obsidian vault
+[module]
+  [[module.mounts]]
+    source = 'orion/site'
+    target = 'content'
