@@ -1,0 +1,10 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and (in (slice "http" "https") $u.Scheme) (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"
+	{{- with .Title }} title="{{ . }}"{{ end }}
+	{{- if $external }} target="_blank" rel="noopener noreferrer"{{ end -}}>{{ .Text }}
+	{{- /* Word joiner (2060) keeps the icon on the same line as the last word. Icon: Lucide arrow-up-right, ISC licence */ -}}
+	{{- if $external -}}
+		&#x2060;<svg class="external-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="visually-hidden"> (opens in new tab)</span>
+	{{- end -}}
+</a>

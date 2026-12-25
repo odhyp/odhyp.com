@@ -1,0 +1,2 @@
+{{- /* Wrap task-list checkboxes in a <label> with the item text, since Hugo has no render hook for them. shortcut: the label stops at the first inline tag (e.g. **bold**), still a valid name */ -}}
+{{- .Content | replaceRE `<input ([^>]*type="checkbox"[^>]*)>\s*([^<]*)` `<label><input $1> ${2}</label>` | safeHTML -}}

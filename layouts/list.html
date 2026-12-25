@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ partial "content.html" . }}
+<ul>
+	{{ range .Pages }}
+		<li>
+			<a href="{{ .RelPermalink }}">{{ or .Title (.Date.Format "2 Jan 2006 15:04") }}</a>
+		</li>
+	{{ end }}
+</ul>
+{{ end }}

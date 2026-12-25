@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+	<head>
+		{{ partial "head.html" . }}
+	</head>
+
+	<body>
+		<header>
+			<a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+			{{ with site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+			<nav aria-label="Main">
+				<ul>
+					{{ range site.Menus.main }}
+						<li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+					{{ end }}
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			{{ block "main" . }}{{ end }}
+		</main>
+
+		<footer>
+			<ul>
+				<li><a href="#top">Top ↑</a></li>
+				<li><a href="{{ "more/" | relURL }}">More</a></li>
+				<li><a href="{{ "follow/" | relURL }}">Follow</a></li>
+			</ul>
+			<span>&copy; 2020–{{ now.Year }} {{ site.Title }}</span>
+		</footer>
+	</body>
+</html>

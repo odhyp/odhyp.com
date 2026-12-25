@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ partial "content.html" . }}
+{{ range .Pages }}
+	<article>
+		<a class="post-date" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan 2006 at 15:04" }}</time></a>
+		{{ partial "content.html" . }}
+	</article>
+{{ end }}
+{{ end }}

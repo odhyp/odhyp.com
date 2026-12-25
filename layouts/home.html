@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "content.html" . }}
+<ul>
+	{{ range site.Sections }}
+		<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+	{{ end }}
+</ul>
+{{ end }}
